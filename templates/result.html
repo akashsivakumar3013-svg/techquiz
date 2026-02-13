@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Evaluation</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="center">
+
+<div class="card glow" style="width:85%;max-width:900px;">
+
+<h2>Your Score: {{ score }}/20</h2>
+<h3>{{ evaluation }}</h3>
+<p>Time Taken: {{ time_taken }} seconds</p>
+
+<hr>
+
+{% for r in review %}
+<div style="margin-bottom:20px;">
+<b>{{ loop.index }}. {{ r.question }}</b><br>
+
+{% if r.selected != r.correct %}
+<span style="color:red;">
+Your Answer:
+{{ r[r.selected] if r.selected else "Not Attempted" }}
+</span><br>
+
+<span style="color:#00ff99;">
+Correct Answer:
+{{ r[r.correct] }}
+</span>
+{% else %}
+<span style="color:#22c55e;">Correct</span>
+{% endif %}
+
+</div>
+<hr>
+{% endfor %}
+
+<a href="/leaderboard">
+<button class="btn-primary">View Leaderboard</button>
+</a>
+
+</div>
+
+</body>
+</html>

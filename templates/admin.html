@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="center">
+
+<div class="card glow" style="width:85%;">
+
+<h2>Admin Leaderboard</h2>
+
+<table>
+<tr>
+<th>Team</th>
+<th>Score</th>
+<th>Time</th>
+<th>Remove</th>
+</tr>
+
+{% for t in teams %}
+<tr>
+<td>{{ t[1] }}</td>
+<td>{{ t[2] }}</td>
+<td>{{ t[3] }}</td>
+<td><a href="/remove/{{ t[0] }}"><button>Remove</button></a></td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>

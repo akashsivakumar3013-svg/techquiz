@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Leaderboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="card glow" style="margin:50px;">
+
+<h1 style="text-align:center;">🏆 Leaderboard</h1>
+
+<table>
+<tr>
+<th>Rank</th>
+<th>Team</th>
+<th>Score</th>
+<th>Time (sec)</th>
+</tr>
+
+{% for t in teams %}
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ t[0] }}</td>
+<td>{{ t[1] }}</td>
+<td>{{ t[2] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

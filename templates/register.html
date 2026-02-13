@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Team Registration</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="center">
+
+<div class="card glow">
+<h2>Team Registration</h2>
+
+<form method="POST">
+<input name="team" placeholder="Team Name" required><br>
+<input name="lead" placeholder="Team Lead" required><br>
+<input name="m1" placeholder="Member 1" required><br>
+<input name="m2" placeholder="Member 2 (Optional)"><br>
+<input name="m3" placeholder="Member 3 (Optional)"><br><br>
+
+<button class="btn-primary">Start Quiz</button>
+</form>
+</div>
+
+</body>
+</html>

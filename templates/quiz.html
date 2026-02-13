@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TechQuiz</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body onload="initQuiz()">
+
+<div class="topbar">
+<img src="{{ url_for('static', filename='ham.png') }}" class="logo">
+<div id="timer">20:00</div>
+<img src="{{ url_for('static', filename='dcdc.png') }}" class="logo">
+</div>
+
+<div class="quiz-container">
+
+<div class="palette">
+{% for q in questions %}
+<button type="button" class="pal-btn" onclick="showQuestion({{ loop.index0 }})">
+{{ loop.index }}
+</button>
+{% endfor %}
+</div>
+
+<div class="question-area">
+<form method="POST" action="/result" id="quizForm">
+
+{% for q in questions %}
+<div class="question-block" id="q{{ loop.index0 }}">
+<h3>Q{{ loop.index }}. {{ q[1] }}</h3>
+
+<label><input type="radio" name="{{ loop.index0 }}" value="A"> {{ q[2] }}</label><br>
+<label><input type="radio" name="{{ loop.index0 }}" value="B"> {{ q[3] }}</label><br>
+<label><input type="radio" name="{{ loop.index0 }}" value="C"> {{ q[4] }}</label><br>
+<label><input type="radio" name="{{ loop.index0 }}" value="D"> {{ q[5] }}</label><br>
+</div>
+{% endfor %}
+
+<div class="nav">
+<button type="button" onclick="prevQuestion()">Previous</button>
+<button type="button" onclick="nextQuestion()">Next</button>
+<button type="button" onclick="submitQuiz()">Submit</button>
+</div>
+
+</form>
+</div>
+
+</div>
+</body>
+</html>

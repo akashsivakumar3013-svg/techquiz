@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Role</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>
+function togglePassword(){
+  let x = document.getElementById("passcode");
+  x.type = x.type === "password" ? "text" : "password";
+}
+</script>
+</head>
+
+<body class="center">
+
+<div class="card glow">
+
+<h2>Select Role</h2>
+
+<form method="POST">
+
+<label><input type="radio" name="role" value="participant" required> Participant</label><br><br>
+
+<label><input type="radio" name="role" value="admin"> Admin</label><br><br>
+
+<input type="password" name="passcode" id="passcode" placeholder="Admin Passcode">
+<span onclick="togglePassword()" class="eye">👁</span><br><br>
+
+<button class="btn-primary">Continue</button>
+
+</form>
+</div>
+
+</body>
+</html>
